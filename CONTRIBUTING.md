@@ -24,3 +24,7 @@ git diff --cached --check
 In a fresh clone, run `$kk start credit-risk` in Codex. Check that the tutor asks one diagnostic question and withholds the answer. Respond once and start a new chat with `$kk continue`. Confirm that the saved question resumes without scoring your answer twice. For map changes, open `templates/map.html` locally and switch topics. The score should stay unchanged.
 
 Use only material you can contribute under the [MIT license](LICENSE). Follow the [code of conduct](CODE_OF_CONDUCT.md) and report security issues [privately](SECURITY.md).
+
+## Continuous integration
+
+[GitHub Actions template](docs/ci.yml.example) runs the same tests on Python 3.9 and 3.13. It is inactive until a maintainer with workflow permissions copies it to `.github/workflows/ci.yml` and pushes the file.
