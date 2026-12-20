@@ -1,6 +1,6 @@
 # Knowledge Kit
 
-[Русский](README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Full English guide](README.md) · [Русский](README.ru.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 Turn a topic or a textbook into a course in Codex. The tutor asks one question at a time, checks whether you can solve a new case on your own, and saves the open question for your next session.
 
@@ -21,7 +21,7 @@ $kk start credit-risk — teach me in English
 
 Try answering the first question. In a new chat, send `$kk continue` to resume or `$kk status` to inspect your progress. Use `$kk review` for spaced review and `$kk exam` for a practice assessment. These are chat prompts. Codex handles assessment and file updates during each turn. Nothing runs between sessions.
 
-![Sample course map showing three learning goals](docs/course-map.png)
+![Sample course map showing three learning goals](docs/course-map.en.png)
 
 The bundled [example](examples/credit-risk/INDEX.md), templates and skill instructions are in Russian. The tutor follows your language and retains English technical terms. Open `templates/map.html` locally for the demo. Your personal map is in `student/<course-id>/map.html`. Refresh it after a lesson.
 
