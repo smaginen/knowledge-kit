@@ -1,0 +1,10 @@
+/courses/
+/student/
+/sources/
+*.pdf
+*.epub
+.env*
+.DS_Store
+__pycache__/
+
+.venv/

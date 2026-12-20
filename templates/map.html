@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта курса · Knowledge Kit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153a38;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:32px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{border-bottom:1px solid #bac8bf;padding-bottom:18px}small,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5vw,63px)/1.08 Georgia,serif;letter-spacing:-.03em;max-width:780px}h2{font-size:23px;line-height:1.25}section{margin:32px 0}
+#score{font-size:24px;font-weight:650}#steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:20px 0}
+li{font-size:13px;border-top:4px solid #d5dad3;padding:9px 3px;color:#516661}li[aria-current]{border-color:#cf632c;color:#903c14;font-weight:750}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;margin-top:18px}
+button{color:inherit;text-align:left;background:#fff;border:1px solid #c9d2c9;border-radius:12px;padding:17px;width:100%;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#177967;box-shadow:inset 4px 0 #177967}button:focus-visible{outline:3px solid #d36d38}
+button strong{display:block;font-size:19px;margin:4px 0}button span{font-size:13px}#topics{display:grid;gap:10px;align-content:start}
+article{background:#123d3a;color:white;border-radius:16px;padding:28px;display:grid;gap:14px;align-content:start;overflow-wrap:anywhere}
+article small{color:#abe6c8}article p{color:#f2f6ec}hr{width:100%;border:0;border-top:1px solid #52736d}
+aside{background:#e5eddd;padding:20px;border-radius:12px;margin:24px 0}aside p{font-size:19px;margin-top:5px}
+footer{font-size:14px;color:#506460}#steps li,button,h1{overflow-wrap:anywhere}
+@media(max-width:850px){#steps{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:500px){#steps{grid-template-columns:repeat(2,1fr)}article{padding:20px}main{margin:18px auto}}
+</style>
+<main>
+<header><b>Knowledge Kit / Карта курса</b><span id="date"></span></header>
+<section class="row"><h1 id="title"></h1><div><small>Освоено тем</small><p id="score"></p></div></section>
+<ol id="steps" aria-label="Этапы обучения"></ol>
+<aside><small>Следующий шаг в чате</small><p id="next"></p></aside>
+<div class="row"><h2>Маршрут по темам</h2><small>Выбери тему для просмотра</small></div>
+<div class="grid"><div id="topics"></div><article aria-live="polite">
+<small id="label"></small><h2 id="topic"></h2><p id="goal"></p><hr>
+<small>Связь с другими темами</small><p id="link"></p>
+<small>Как проверить себя</small><p id="check"></p>
+<small>Повторение</small><p id="review"></p>
+</article></div>
+<footer><section>Выбор темы меняет только просмотр. Продолжай в чате Codex. После занятия обнови страницу, чтобы увидеть новую версию карты.</section></footer>
+</main>
+<script type="application/json" id="course">
+{"title":"Риск контрагента","date":"Демонстрация · до первого ответа","stage":2,"current":"CCR-1","next":"Начать диагностику. В каких случаях банк может зачесть встречные обязательства?","topics":[
+{"id":"CCR-1","name":"Netting","level":null,"goal":"Различать сумму положительных стоимостей сделок и чистую позицию.","link":"Сделки → Netting → чистая позиция","check":"Объяснить, как изменится расчёт для двух отдельных соглашений.","review":""},
+{"id":"CCR-2","name":"Collateral и Margin","level":null,"goal":"Определить, какую часть текущей позиции покрывает Collateral.","link":"Чистая позиция → доступный Collateral → остаточная экспозиция","check":"Рассчитать экспозицию при разных суммах Collateral.","review":""},
+{"id":"CCR-3","name":"Margin Period of Risk (MPOR)","level":null,"goal":"Определить границы MPOR и влияние движения рынка.","link":"Последний обмен → дефолт → закрытие и восстановление хеджа","check":"Сравнить два сценария с разными датами закрытия и объяснить разницу.","review":""}]}
+</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('course').textContent);
+const put=(id,t)=>el(id).textContent=t;
+for(const k of ['title','date','next']) put(k,data[k]);
+put('score',data.topics.filter(t=>t.level>=4).length+' / '+data.topics.length);
+['Карта','Диагностика','План','Изучение','Практика','Проверка','Экзамен','Повторение'].forEach((s,i)=>{
+ const li=document.createElement('li');li.textContent=(i+1)+' · '+s;
+ if(i+1===data.stage)li.setAttribute('aria-current','step');el('steps').append(li);
+});
+function show(t){
+ for(const b of el('topics').children)b.setAttribute('aria-pressed',String(b.dataset.id===t.id));
+ put('label',t.id);put('topic',t.name);for(const k of ['goal','link','check'])put(k,t[k]);
+ put('review',t.review||'Дата пока не назначена');
+}
+for(const t of data.topics){
+ const b=document.createElement('button');b.dataset.id=t.id;
+ for(const [tag,value] of [['small',t.id+(t.id===data.current?' · сейчас':'')],['strong',t.name],['span',t.level===null?'Без оценки':'Уровень '+t.level+' / 5']]){
+ const n=document.createElement(tag);n.textContent=value;b.append(n);}
+ b.onclick=()=>show(t);el('topics').append(b);
+}
+if(data.topics.length)show(data.topics.find(t=>t.id===data.current)||data.topics[0]);
+else put('topic','Цели пока не определены');
+</script></html>

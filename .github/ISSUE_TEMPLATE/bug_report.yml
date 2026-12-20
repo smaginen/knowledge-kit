@@ -1,0 +1,24 @@
+name: Bug report / Ошибка
+description: Describe a reproducible problem with a lesson, course map or PDF helper.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data. Remove book text, private paths and student details. Report vulnerabilities through the Security tab.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги
+      placeholder: Include the command or anonymized prompt and the sample course.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior / Ожидание и результат
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit, operating system and Python version if relevant
